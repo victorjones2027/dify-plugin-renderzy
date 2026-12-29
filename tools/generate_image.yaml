@@ -1,0 +1,46 @@
+identity:
+  name: generate_image
+  author: victorjones2027
+  label:
+    en_US: Generate AI Image
+description:
+  human:
+    en_US: Generate an AI image synchronously via Seedream 5.5, Qwen Image 2.1/3.0, or MiniMax H3 Image (1 credit).
+  llm: Generate a high-resolution AI image via Renderzy (seedream-5-5, qwen-image-2-1, or minimax-h3-image).
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+    human_description:
+      en_US: Visual prompt for the generated image.
+    llm_description: Visual prompt for image generation.
+    form: llm
+  - name: model_slug
+    type: select
+    required: true
+    default: seedream-5-5
+    label:
+      en_US: Model
+    options:
+      - value: seedream-5-5
+        label:
+          en_US: Seedream 5.5 (1 cr)
+      - value: qwen-image-2-1
+        label:
+          en_US: Qwen Image 2.1 / 3.0 (1-2 cr)
+      - value: minimax-h3-image
+        label:
+          en_US: MiniMax H3 Image (1 cr)
+    form: form
+  - name: size
+    type: string
+    required: false
+    default: 1024x1024
+    label:
+      en_US: Size Preset
+    form: form
+extra:
+  python:
+    source: tools/generate_image.py

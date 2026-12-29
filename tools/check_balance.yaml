@@ -1,0 +1,13 @@
+identity:
+  name: check_balance
+  author: victorjones2027
+  label:
+    en_US: Check Credit Balance
+description:
+  human:
+    en_US: Read remaining paid and free bonus credits on your Renderzy account.
+  llm: Check remaining Renderzy paid and free bonus credits.
+parameters: []
+extra:
+  python:
+    source: tools/check_balance.py

@@ -1,0 +1,32 @@
+identity:
+  author: victorjones2027
+  name: renderzy
+  label:
+    en_US: Renderzy AI Video & Image
+  description:
+    en_US: Pay-per-clip AI video (MiniMax H3, HappyWan 48kHz audio, Wan 3.0 US/EU) and image generation (Qwen Image, Seedream 5.5) on one-time credits from $3.99.
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Renderzy API Key
+    placeholder:
+      en_US: rzy_live_...
+    help:
+      en_US: Create a Bearer API key at https://renderzy.com/account/#api-keys (one-time packs from $3.99 = 7 MiniMax H3 clips).
+    url: https://renderzy.com/account/#api-keys
+  base_url:
+    type: text-input
+    required: false
+    default: https://renderzy.com
+    label:
+      en_US: Base URL
+tools:
+  - tools/generate_video.yaml
+  - tools/generate_image.yaml
+  - tools/check_balance.yaml
+extra:
+  python:
+    source: provider/renderzy.py
