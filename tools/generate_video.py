@@ -67,6 +67,25 @@ class GenerateVideoTool(Tool):
         params: Dict[str, Any] = {"resolution": resolution, "duration": duration, "ratio": ratio}
         if model_slug in ("happywan", "wan-3-0"):
             params["audio"] = True
+        first_frame = str(tool_parameters.get("first_frame_url") or "").strip()
+        last_frame = str(tool_parameters.get("last_frame_url") or "").strip()
+        ref_urls_raw = tool_parameters.get("reference_image_urls")
+        neg_prompt = str(tool_parameters.get("negative_prompt") or "").strip()
+        if ref_urls_raw:
+            refs = (
+                [str(u).strip() for u in ref_urls_raw if str(u).strip()]
+                if isinstance(ref_urls_raw, list)
+                else [u.strip() for u in str(ref_urls_raw).split(",") if u.strip()]
+            )
+            if refs:
+                params["referenceImageUrls"] = refs
+        else:
+            if first_frame:
+                params["firstFrameUrl"] = first_frame
+            if last_frame:
+                params["lastFrameUrl"] = last_frame
+        if neg_prompt and model_slug in ("happywan", "wan-3-0"):
+            params["negativePrompt"] = neg_prompt
 
         sub = _api_json(
             f"{base}/api/v1/generate",
