@@ -40,6 +40,8 @@ parameters:
     default: 768P-lite
     label:
       en_US: Resolution
+    human_description:
+      en_US: "minimax-h3: 480P-lite (3cr) | 768P-lite (5cr) | 768P (9cr) | 2K (15cr); happywan/wan-3-0: 480P | 720P | 1080P."
     form: form
   - name: duration
     type: number
@@ -54,6 +56,38 @@ parameters:
     default: "16:9"
     label:
       en_US: Aspect Ratio
+    form: form
+  - name: first_frame_url
+    type: string
+    required: false
+    label:
+      en_US: First Frame URL (Optional)
+    human_description:
+      en_US: Optional signed URL from /api/v1/uploads/frame (mutually exclusive with reference_image_urls).
+    form: form
+  - name: last_frame_url
+    type: string
+    required: false
+    label:
+      en_US: Last Frame URL (Optional)
+    human_description:
+      en_US: Optional signed URL from /api/v1/uploads/frame for Start/End Frame transitions.
+    form: form
+  - name: reference_image_urls
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URLs (Optional)
+    human_description:
+      en_US: Optional comma-separated signed URLs (up to 5; mutually exclusive with first/last frame).
+    form: form
+  - name: negative_prompt
+    type: string
+    required: false
+    label:
+      en_US: Negative Prompt (Optional)
+    human_description:
+      en_US: Optional negative prompt (<= 500 chars; happywan and wan-3-0).
     form: form
 extra:
   python:

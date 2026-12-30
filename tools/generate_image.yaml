@@ -41,6 +41,22 @@ parameters:
     label:
       en_US: Size Preset
     form: form
+  - name: reference_image_urls
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URLs (Optional)
+    human_description:
+      en_US: Optional comma-separated signed URLs from /api/v1/uploads/frame (up to 5; Qwen 3.0 presets cap at 3).
+    form: form
+  - name: negative_prompt
+    type: string
+    required: false
+    label:
+      en_US: Negative Prompt (Optional)
+    human_description:
+      en_US: Optional negative prompt (<= 500 chars; supported on qwen-image-2-1).
+    form: form
 extra:
   python:
     source: tools/generate_image.py
