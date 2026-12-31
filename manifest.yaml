@@ -1,11 +1,11 @@
-version: 0.1.0
+version: 0.2.0
 type: plugin
 author: victorjones2027
 name: renderzy
 label:
   en_US: Renderzy AI Video & Image
 description:
-  en_US: Pay-per-clip AI video (MiniMax H3, HappyWan 48kHz audio, Wan 3.0 US/EU) and image generation (Qwen Image, Seedream 5.5) with one-time non-expiring credits from $3.99 and automatic failed-job refunds.
+  en_US: Pay-per-clip AI video (MiniMax H3 480P-lite/768P/2K, HappyWan 48kHz audio, Wan 3.0 US/EU) with Start/End Frames, up to 5-ref multi-image I2V/I2I, negative prompts, and non-expiring credits from $3.99.
 icon: icon.svg
 tags:
   - videos
